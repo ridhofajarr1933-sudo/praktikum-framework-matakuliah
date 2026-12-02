@@ -6,8 +6,13 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MataKuliahController;
+use App\Http\Controllers\BarangController;
 
-// Route utama
+
+// =====================================
+// ROUTE UTAMA
+// =====================================
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -17,6 +22,11 @@ Route::get('/halo', function () {
 });
 
 Route::get('/waktu', fn () => now()->format('d-m-Y H:i:s'));
+
+
+// =====================================
+// PARAMETER ROUTE
+// =====================================
 
 // Parameter wajib
 Route::get('/profil/{nama}', function (string $nama) {
@@ -46,24 +56,41 @@ Route::get('/kode/{kode}', function (string $kode) {
     return "Kode: {$kode}";
 })->where('kode', '[A-Z]{3}[0-9]{2}');
 
-// Route langsung ke View dan Named Route
+
+// =====================================
+// ROUTE VIEW DAN NAMED ROUTE
+// =====================================
+
 Route::view('/tentang', 'tentang')->name('tentang');
 
 Route::get('/kontak', function () {
-    return view('kontak', ['email' => 'info@kampus.ac.id']);
+    return view('kontak', [
+        'email' => 'info@kampus.ac.id'
+    ]);
 })->name('kontak');
 
-// Route Group dan Prefix
+
+// =====================================
+// ROUTE GROUP DAN PREFIX
+// =====================================
+
 Route::prefix('admin')->name('admin.')->group(function () {
+
     Route::get('/dashboard', fn () => 'Dashboard Admin')
         ->name('dashboard');
 
     Route::get('/pengaturan', fn () => 'Pengaturan Admin')
         ->name('pengaturan');
+
 });
 
-// Redirect
+
+// =====================================
+// REDIRECT
+// =====================================
+
 Route::redirect('/beranda', '/');
+
 
 // =====================================
 // LATIHAN MAHASISWA A, B, DAN C
@@ -87,24 +114,51 @@ Route::get('/mahasiswa/{nim}', [
     'detail'
 ])->name('mahasiswa.detail');
 
+
 // =====================================
 // LATIHAN ELOQUENT JURUSAN
 // =====================================
 
+// =====================================
+// LATIHAN ELOQUENT JURUSAN
+// =====================================
+
+// Menampilkan data jurusan
 Route::get('/jurusan', [
     JurusanController::class,
     'index'
 ])->name('jurusan.index');
 
+// Menampilkan form tambah jurusan
 Route::get('/jurusan/create', [
     JurusanController::class,
     'create'
 ])->name('jurusan.create');
 
+// Menyimpan data jurusan
 Route::post('/jurusan', [
     JurusanController::class,
     'store'
 ])->name('jurusan.store');
+
+// Menampilkan form edit jurusan
+Route::get('/jurusan/{id}/edit', [
+    JurusanController::class,
+    'edit'
+])->name('jurusan.edit');
+
+// Memperbarui data jurusan
+Route::put('/jurusan/{id}', [
+    JurusanController::class,
+    'update'
+])->name('jurusan.update');
+
+// Menampilkan detail jurusan
+Route::get('/jurusan/{id}', [
+    JurusanController::class,
+    'show'
+])->name('jurusan.show');
+
 
 // =====================================
 // ROUTE PRODUK
@@ -114,6 +168,7 @@ Route::get('/products', [
     ProdukController::class,
     'index'
 ]);
+
 
 // =====================================
 // PRAKTIKUM MATA KULIAH
@@ -136,11 +191,36 @@ Route::post('/matakuliah', [
     MataKuliahController::class,
     'store'
 ])->name('matakuliah.store');
-// Menampilkan detail mata kuliah berdasarkan ID
+
+// Menampilkan detail mata kuliah
 Route::get('/matakuliah/{id}', [
     MataKuliahController::class,
     'show'
 ])->name('matakuliah.show');
+
+
+// =====================================
+// UAS PEMROGRAMAN FRAMEWORK - BARANG
+// =====================================
+
+// Menampilkan seluruh data barang
+Route::get('/barang', [
+    BarangController::class,
+    'index'
+])->name('barang.index');
+
+// Menampilkan form tambah barang
+Route::get('/barang/create', [
+    BarangController::class,
+    'create'
+])->name('barang.create');
+
+// Menyimpan data barang
+Route::post('/barang', [
+    BarangController::class,
+    'store'
+])->name('barang.store');
+
 
 // =====================================
 // FALLBACK HARUS BERADA PALING BAWAH

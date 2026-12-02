@@ -1,24 +1,20 @@
-<h1>Detail Jurusan</h1>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Detail Jurusan</title>
+</head>
+<body>
 
-<table border="1" cellpadding="6">
-    <tr>
-        <th>Kode Jurusan</th>
-        <td>{{ $jurusan->kode }}</td>
-    </tr>
+    <h2>Detail Data Jurusan</h2>
 
-    <tr>
-        <th>Nama Jurusan</th>
-        <td>{{ $jurusan->nama }}</td>
-    </tr>
+    <p>Kode Jurusan: {{ $jurusan->kode }}</p>
+    <p>Nama Jurusan: {{ $jurusan->nama }}</p>
+    <p>Jenjang: {{ $jurusan->jenjang }}</p>
+    <p>Akreditasi: {{ $jurusan->akreditasi }}</p>
+    <p>Keterangan: {{ $jurusan->keterangan }}</p>
 
-    <tr>
-        <th>Dibuat</th>
-        <td>{{ $jurusan->created_at->format('d-m-Y H:i') }}</td>
-    </tr>
-</table>
+    <a href="{{ route('jurusan.index') }}">Kembali</a>
 
-<br>
-
-<a href="{{ url('/jurusan') }}">
-    Kembali ke Daftar Jurusan
-</a>
+</body>
+</html>
