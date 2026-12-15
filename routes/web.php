@@ -1,10 +1,15 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\JurusanController;
+use App\Http\Controllers\PeminjamanController;
 
-// Route utama
+// =====================================
+// ROUTE UTAMA
+// =====================================
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -62,6 +67,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 // Redirect
 Route::redirect('/beranda', '/');
 
+
 // =====================================
 // LATIHAN MAHASISWA A, B, DAN C
 // =====================================
@@ -84,7 +90,74 @@ Route::get('/mahasiswa/{nim}', [
     'detail'
 ])->name('mahasiswa.detail');
 
-// Fallback harus berada paling bawah
+
+// =====================================
+// ROUTE ELOQUENT JURUSAN
+// =====================================
+
+// Daftar jurusan
+Route::get('/jurusan', [
+    JurusanController::class,
+    'index'
+])->name('jurusan.index');
+
+// Form tambah jurusan
+Route::get('/jurusan/create', [
+    JurusanController::class,
+    'create'
+])->name('jurusan.create');
+
+// Menyimpan jurusan
+Route::post('/jurusan', [
+    JurusanController::class,
+    'store'
+])->name('jurusan.store');
+
+// Detail jurusan berdasarkan ID
+Route::get('/jurusan/{id}', [
+    JurusanController::class,
+    'show'
+]);
+
+
+// =====================================
+// ROUTE PRODUK
+// =====================================
+
+Route::get('/products', [
+    ProdukController::class,
+    'index'
+]);
+
+
+// =====================================
+// PRAKTIKUM JOIN MENGGUNAKAN ELOQUENT
+// =====================================
+
+Route::controller(PeminjamanController::class)->group(function () {
+
+    // Inner Join
+    Route::get('/inner', 'inner');
+
+    // Left Join
+    Route::get('/left', 'left');
+
+    // Relasi Eloquent
+    Route::get('/relasi', 'relasi');
+
+    // Has
+    Route::get('/aktif', 'aktif');
+
+    // With Count
+    Route::get('/jumlah', 'jumlah');
+
+});
+
+
+// =====================================
+// FALLBACK HARUS PALING BAWAH
+// =====================================
+
 Route::fallback(function () {
     return response('Halaman tidak ditemukan (kustom).', 404);
 });
