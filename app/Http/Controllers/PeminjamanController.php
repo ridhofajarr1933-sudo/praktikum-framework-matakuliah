@@ -29,7 +29,7 @@ class PeminjamanController extends Controller
         )
         ->get();
 
-        return view('join.inner', compact('data'));
+        return response()->json($data);
     }
 
     // 2. Left Join
@@ -47,30 +47,55 @@ class PeminjamanController extends Controller
         )
         ->get();
 
-        return view('join.left', compact('data'));
+        return response()->json($data);
     }
 
-    // 3. Relasi Eloquent
+    // 3. Right Join
+    public function right()
+    {
+        $data = Peminjaman::rightJoin(
+            'anggota',
+            'anggota.id',
+            '=',
+            'peminjaman.anggota_id'
+        )
+        ->leftJoin(
+            'buku',
+            'buku.id',
+            '=',
+            'peminjaman.buku_id'
+        )
+        ->select(
+            'anggota.nama',
+            'buku.judul',
+            'peminjaman.tanggal_pinjam'
+        )
+        ->get();
+
+        return response()->json($data);
+    }
+
+    // 4. Relasi Eloquent
     public function relasi()
     {
         $data = Peminjaman::with(['anggota', 'buku'])->get();
 
-        return view('join.relasi', compact('data'));
+        return response()->json($data);
     }
 
-    // 4. Has
+    // 5. Anggota Aktif (memiliki peminjaman)
     public function aktif()
     {
         $data = Anggota::has('peminjaman')->get();
 
-        return view('join.aktif', compact('data'));
+        return response()->json($data);
     }
 
-    // 5. WithCount
+    // 6. Jumlah Peminjaman
     public function jumlah()
     {
         $data = Anggota::withCount('peminjaman')->get();
 
-        return view('join.jumlah', compact('data'));
+        return response()->json($data);
     }
 }
